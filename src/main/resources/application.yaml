@@ -1,0 +1,44 @@
+
+spring:
+  application:
+    name: mortgage-service
+
+server:
+  port: 8080
+  shutdown: graceful
+
+  error:
+    include-message: never
+    include-stacktrace: never
+
+mortgage:
+  interest-rates:
+    - maturity-period: 10
+      interest-rate: 3.25
+
+    - maturity-period: 15
+      interest-rate: 3.50
+
+    - maturity-period: 20
+      interest-rate: 3.75
+
+    - maturity-period: 25
+      interest-rate: 4.00
+
+    - maturity-period: 30
+      interest-rate: 4.25
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+  endpoint:
+    health:
+      probes:
+        enabled: true
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
